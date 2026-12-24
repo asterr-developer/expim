@@ -1,0 +1,14 @@
+/var/*.sqlite
+/var/*.sqlite3
+/var/*.db
+/var/*-wal
+/var/*-shm
+/var/*-journal
+/var/*.log
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+/pages/node_modules/
+/pages/dist/
+/node_modules/

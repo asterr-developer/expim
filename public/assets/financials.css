@@ -1,0 +1,381 @@
+/* One scale, one legend, no chart-specific tooltips. All four source amounts remain buttons. */
+.workspace .bridge-layout {
+  --br-fifo: #818b96;
+  --br-fees: #a8b0b7;
+  --br-result: #83cba9;
+  container-type: inline-size;
+  margin: 0;
+  min-width: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.workspace .bridge-layout.br-negative {
+  --br-result: var(--fin-loss, #f19a9e);
+}
+.workspace .bridge-layout.br-neutral {
+  --br-result: var(--muted);
+}
+.bridge-layout figcaption {
+  margin-bottom: 10px;
+}
+.bridge-layout figcaption h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(17px, 2.4cqw, 21px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+.bridge-layout figcaption p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.bridge-layout .bridge-source {
+  appearance: none;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.workspace .calculation-panel .bridge-layout .bridge-label {
+  text-decoration: none;
+}
+.bridge-layout .bridge-source:hover {
+  background: #242424;
+}
+.bridge-layout .bridge-source:focus-visible {
+  outline: 2px solid var(--focus-ring, #e3e3e3);
+  outline-offset: 1px;
+  z-index: 1;
+  position: relative;
+}
+.workspace .calculation-panel .bridge-layout .bridge-source:is(:hover, :focus-visible) .bridge-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.br-revenue {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+.bridge-layout .br-revenue {
+  align-items: center;
+}
+.br-revenue .bridge-label {
+  color: var(--muted);
+  font: 500 13px/1.35 var(--sans, system-ui);
+}
+.br-revenue-amount {
+  min-width: 0;
+  text-align: right;
+  font-size: clamp(19px, 4cqw, 23px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.br-strip {
+  display: block;
+  width: 100%;
+  height: clamp(17px, 4.6cqw, 24px);
+  margin: 7px 0 15px;
+  overflow: hidden;
+}
+.br-cat-0 {
+  --br-ink: var(--br-fifo);
+}
+.br-cat-1 {
+  --br-ink: var(--br-fees);
+}
+.br-cat-2 {
+  --br-ink: var(--br-result);
+}
+.br-part {
+  fill: var(--br-ink);
+}
+.bridge-layout .br-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(56px, 0.43fr);
+  column-gap: 12px;
+}
+.bridge-layout .br-item {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 43px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.bridge-layout .br-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: break-word;
+}
+.bridge-layout .br-name .bridge-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bridge-layout .br-swatch {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--br-ink);
+}
+.bridge-layout .bridge-amount,
+.bridge-layout .br-share {
+  min-width: 0;
+  max-width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.bridge-layout .bridge-amount {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.bridge-layout .br-share {
+  font-size: 13px;
+  color: var(--muted);
+}
+.bridge-layout .br-row-3 .br-name {
+  font-weight: 650;
+}
+.bridge-layout .br-row-3 .bridge-amount,
+.bridge-layout .br-row-3 .br-share {
+  color: var(--br-result);
+}
+.bridge-layout .br-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 5px;
+  padding-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.br-proof .br-equation,
+.br-proof .bridge-balance {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.br-proof .br-equation b {
+  color: var(--ink);
+  font-weight: 550;
+}
+.bridge-layout.br-no-revenue .br-ledger {
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+.bridge-layout:is(.br-loss, .br-no-revenue) .br-revenue {
+  margin-bottom: 4px;
+}
+.bridge-layout.br-long .br-ledger {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.bridge-layout.br-no-revenue.br-long .br-ledger {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.3fr);
+}
+@container (max-width:335px) {
+  .bridge-layout .br-ledger {
+    column-gap: 8px;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(48px, 0.38fr);
+  }
+  .bridge-layout .br-name {
+    gap: 6px;
+  }
+  .bridge-layout .br-swatch {
+    height: 8px;
+    width: 8px;
+    flex-basis: 8px;
+  }
+  .bridge-layout .br-item {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .bridge-layout .bridge-amount {
+    font-size: 14px;
+  }
+  .bridge-layout .br-share {
+    font-size: 12px;
+  }
+  .bridge-layout.br-long .br-item {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: 'k a' 'k s';
+    row-gap: 2px;
+  }
+  .bridge-layout.br-long .br-name {
+    grid-area: k;
+  }
+  .bridge-layout.br-long .bridge-amount {
+    grid-area: a;
+  }
+  .bridge-layout.br-long .br-share {
+    grid-area: s;
+  }
+}
+@media (pointer: coarse) {
+  .bridge-layout :is(.br-revenue, .br-item) {
+    min-height: 44px;
+  }
+}
+@media (forced-colors: active) {
+  .bridge-layout .br-swatch {
+    outline: 1px solid CanvasText;
+  }
+  .bridge-layout .bridge-source:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+.workspace {
+  --fin-gain: var(--positive, #81cba3);
+  --fin-loss: var(--negative, #ef9398);
+}
+.workspace :is(.day-card, .day-sheet) .fin-gain,
+.workspace .day-card .day-last.fin-gain b {
+  color: var(--fin-gain);
+}
+.workspace :is(.day-card, .day-sheet) .fin-loss,
+.workspace .day-card .day-last.fin-loss b {
+  color: var(--fin-loss);
+}
+.workspace :is(.day-card, .day-sheet) .fin-zero {
+  color: var(--muted, #b5b5b5);
+}
+.workspace .day-records dd,
+.workspace .day-ledger td {
+  font-variant-numeric: tabular-nums;
+}
+
+
+.day-probe {
+  position: relative;
+  min-width: 0;
+  cursor: crosshair;
+  touch-action: pan-y pinch-zoom;
+}
+.day-probe:focus-visible {
+  outline: 2px solid var(--focus-ring, #e3e3e3);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.probe-guide,
+.probe-marker,
+.probe-tip {
+  position: absolute;
+  box-sizing: border-box;
+}
+.day-probe [hidden] {
+  display: none !important;
+}
+.probe-guide {
+  top: 0;
+  bottom: 0;
+  left: var(--probe-x);
+  border-left: 1px dashed #898989;
+  pointer-events: none;
+}
+.probe-marker {
+  z-index: 1;
+  left: var(--probe-x);
+  top: var(--probe-y);
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--series);
+  border-radius: 50%;
+  background: #272523;
+  pointer-events: none;
+}
+.probe-tip {
+  pointer-events: none;
+  z-index: 2;
+  max-width: calc(100% - 4px);
+  width: max-content;
+  padding: 7px 10px 8px;
+  border: 1px solid #525252;
+  border-radius: 5px;
+  background: #252525;
+  box-shadow: 0 3px 12px #0005;
+  color: var(--ink);
+  font: 500 12px/1.35 var(--font);
+  cursor: default;
+}
+.probe-date {
+  color: #c6c6c6;
+  font-weight: 450;
+}
+.probe-value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+.probe-value span {
+  color: var(--muted);
+}
+.probe-value strong {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.probe-empty {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.probe-touch-hint {
+  display: none;
+}
+@media (hover: none) {
+  .probe-touch-hint {
+    display: inline;
+  }
+  .probe-hover-hint {
+    display: none;
+  }
+  .probe-tip {
+    pointer-events: none;
+  }
+}
+@media (forced-colors: active) {
+  .probe-guide {
+    border-color: CanvasText;
+  }
+  .probe-marker {
+    border-color: Highlight;
+    background: Canvas;
+  }
+  .probe-tip {
+    background: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,510 @@
+:root {
+  --fin-profit: #86ceac;
+  --fin-loss: #f19a9e;
+  --fin-warn: #f0c46e;
+  --fin-cost: var(--ink);
+  --focus-ring: #e3e3e3;
+  color-scheme: dark;
+}
+.report-theme :is(.fin-outcome.plus, .plus:not(.brand)) {
+  color: var(--fin-profit);
+}
+.report-theme :is(.fin-outcome.minus, .minus:not(.brand), .neg) {
+  color: var(--fin-loss);
+}
+.report-theme .fin-zero,
+.report-theme .fin-observation {
+  color: var(--ink);
+}
+.report-theme .fin-deduction {
+  color: var(--fin-cost);
+}
+.report-theme .win-statement .report-figure.plus {
+  color: var(--ink);
+}
+.report-theme .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  vertical-align: middle;
+}
+.report-theme .brand img {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.report-theme .brand.oz {
+  color: #93b9ff;
+}
+.report-theme .brand.wb {
+  color: #f3a5ec;
+}
+.report-theme .brief-head .link,
+.report-theme .rowlink {
+  text-underline-offset: 3px;
+}
+.report-theme button {
+  font-variant-numeric: tabular-nums;
+}
+.report-theme .digit-group {
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+.report-theme .digit-run {
+  white-space: normal;
+}
+.finance-stack.ov-compare {
+  display: block;
+  position: relative;
+}
+.compare-control {
+  position: absolute;
+  inset: 10px 16px auto auto;
+  z-index: 1;
+}
+.compare-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--rail);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px;
+}
+.compare-switch button {
+  min-height: 26px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--muted);
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.compare-switch button[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--ink);
+}
+.ov-compare .sect-head {
+  padding-right: 228px;
+}
+.ov-compare .cell.fin-deduction {
+  color: var(--fin-cost);
+}
+.ov-compare .fin-cols .brand {
+  flex-wrap: wrap;
+}
+.ov-costs,
+.ov-recent {
+  margin-top: 16px;
+}
+.ov-costs .cost-caption {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 16px 10px;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  padding: 0 16px 15px;
+}
+.barrow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 7px;
+  align-items: center;
+  padding: 6px 0;
+  background: none;
+  color: var(--ink);
+  border: 0;
+  text-align: left;
+}
+.fin-fee-metrics {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.fin-share {
+  color: var(--muted);
+  font-size: 12px;
+}
+.fin-track {
+  display: block;
+  height: 4px;
+  grid-column: 1/-1;
+  background: #383838;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.fin-track u {
+  display: block;
+  height: 100%;
+  background: #a5b0bc;
+}
+.barrow:hover .fin-fee-name {
+  text-decoration: underline;
+}
+.ov-recent {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.ov-recent .switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ov-recent h2 {
+  margin: 0;
+  font: 600 19px/1.3 var(--sans, system-ui);
+}
+.recent-column-title {
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 5px 0;
+}
+.recent {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: 7px 0;
+}
+.recent > b {
+  text-align: right;
+}
+.recent:hover {
+  background: var(--raised);
+}
+.doc-ref {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.recent-document small {
+  display: block;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.obs-ledger .calculation-panel,
+.obs-ledger .day-card {
+  border-color: #414141;
+}
+.obs-ledger .channel-brief thead,
+.obs-ledger .full-finance thead {
+  background: #242424;
+}
+.obs-ledger .win-statement .report-figure.plus {
+  color: var(--fin-profit);
+}
+.obs-ledger .summary-strip {
+  box-shadow: inset 0 1px #333;
+}
+@media (max-width: 850px) {
+  .category-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .ov-compare .sect-head {
+    padding-right: 13px;
+  }
+  .compare-control {
+    position: static;
+    padding: 11px 12px 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .ov-compare .comp-sheet {
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .recent {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .recent > .brand {
+    justify-self: end;
+  }
+  .recent > span:nth-child(3) {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .matrix .brand {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+  }
+  .matrix .brand img {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .category-grid {
+    padding-inline: 12px;
+  }
+  .ov-recent {
+    padding-inline: 12px;
+  }
+  .ov-compare .comp-sheet .mobile-finance {
+    padding-inline: 6px;
+  }
+}
+
+/* Reading surfaces keep text selectable without a blinking insertion caret. */
+body {
+  caret-color: transparent;
+}
+:is(input, textarea, [contenteditable='true']) {
+  caret-color: var(--ink);
+}
+.report-theme .summary-strip .report-figure.minus {
+  color: var(--fin-loss);
+}
+.report-theme .summary-strip .report-figure.fin-zero {
+  color: var(--ink);
+}
+.report-theme :is(.day-card, .day-sheet) .fin-gain,
+.report-theme .day-card .day-last.fin-gain b,
+.report-theme .bridge-fin .bridge-source .bridge-amount.fin-gain {
+  color: var(--fin-profit);
+}
+.report-theme .bridge-fin .bridge-bar.b3.gain {
+  fill: var(--fin-profit);
+}
+.report-theme .bridge-fin .bridge-source .bridge-amount.fin-cost {
+  color: var(--fin-cost);
+}
+
+.workspace .day-card .day-last:is(.fin-gain, .fin-loss) > span:first-child {
+  color: var(--muted);
+}
+
+/* One numeric rail under each centred heading; longer brand names do not move the amounts. */
+#expenses .fee-grid:not(.wide-values) .matrix {
+  table-layout: fixed;
+}
+#expenses .fee-grid:not(.wide-values) .matrix th:first-child {
+  width: 34%;
+}
+#expenses .matrix thead th:not(:first-child),
+#expenses .matrix td {
+  text-align: center;
+}
+#expenses .matrix :is(.cell, .matrix-missing) {
+  display: inline-block;
+  inline-size: var(--fee-rail);
+  max-inline-size: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 800px) {
+  #expenses .matrix .cell {
+    min-block-size: 44px;
+  }
+}
+.top-expense,
+.compact-total summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 13px;
+  padding: 5px 0;
+}
+.top-expense .expense-link {
+  color: var(--fin-cost);
+  font-weight: 600;
+  min-height: 28px;
+  cursor: pointer;
+}
+.expense-link:hover {
+  text-decoration: underline;
+}
+.comp-sheet .fin-rows tfoot :is(th, td),
+.compact-total {
+  border-top: 1px solid #52575f;
+  font-weight: 600;
+  padding-block: 10px;
+}
+.comp-sheet .fin-rows tfoot td {
+  text-align: right;
+}
+.compact-total summary {
+  cursor: pointer;
+  min-height: 40px;
+}
+.compact-total summary::after {
+  content: '+';
+}
+.compact-total[open] summary::after {
+  content: '−';
+}
+.comp-sheet .fin-rows tr.group-selected > *,
+.comp-sheet .fin-cols .group-selected {
+  background: #243931;
+  box-shadow: inset 0 -2px var(--fin-profit);
+}
+.matrix-unavailable {
+  font-size: 12px;
+  white-space: normal;
+  display: inline-block;
+}
+@media (max-width: 600px) {
+  .channel-sheet.long-figures .ch-hero {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .channel-sheet.long-figures .ch-margin {
+    text-align: left;
+  }
+  .channel-sheet.long-figures .ch-hero strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  main .title {
+    margin-block: 0 10px;
+  }
+  main .section {
+    margin-top: 12px;
+  }
+  main .calculation-panel {
+    gap: 4px;
+  }
+  main .bridge-layout .br-item {
+    min-height: 30px;
+    padding-block: 3px;
+  }
+  main .top-expense {
+    padding-block: 0;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  main .fin-rows thead th:nth-child(2) {
+    width: max(10%, 100px);
+    white-space: normal;
+  }
+  main .fin-rows :is(th, td) {
+    padding-block: 2px;
+  }
+  main .fin-rows tbody .rowlink,
+  main .channel-brief :is(.rowlink, .cell) {
+    min-height: 26px;
+  }
+  main .channel-brief table :is(td, th) {
+    padding-block: 1px;
+  }
+  main .bridge-layout figcaption {
+    margin-bottom: 4px;
+  }
+  main .bridge-layout svg {
+    margin-block: 4px 8px;
+  }
+  main .bridge-layout .br-revenue {
+    min-height: 32px;
+  }
+  main .bridge-layout .br-proof {
+    padding-top: 5px;
+  }
+  main .calculation-panel {
+    padding-block: 12px;
+  }
+  main .comp-sheet .comparison-note {
+    margin-bottom: 5px;
+  }
+  main .summary-strip {
+    padding-block: 10px;
+  }
+  main .day-card {
+    padding-block: 12px 8px;
+  }
+}
+.mobile-cost {
+  display: none;
+}
+.comp-sheet .rowlink,
+.comp-sheet .comparison-note,
+.comp-sheet .fin-cols thead th,
+#panel-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.comp-sheet .fin-cols .rowlink {
+  display: inline-block;
+  width: 100%;
+  height: auto;
+  text-align: right;
+}
+.comp-sheet .fin-rows .rowlink {
+  height: auto;
+}
+@media (max-width: 800px) {
+  main .summary-strip .mobile-cost {
+    display: flex;
+    grid-column: 1/-1;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .mobile-expense {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: #80858c;
+  }
+  body.workspace .mast :is(.add, nav a),
+  main .title .date-btn,
+  #content .summary-strip button,
+  #content .day-card [data-series],
+  main .top-expense button,
+  main .comp-sheet button,
+  main .channel-brief button,
+  main .compare-switch button {
+    min-height: 44px;
+  }
+  #content .summary-strip .turn-amount,
+  #content .summary-strip .inventory-amount {
+    margin-block: 0;
+  }
+  main .summary-strip .turn-statement,
+  main .summary-strip .stock-statement {
+    padding-block: 7px;
+  }
+}
